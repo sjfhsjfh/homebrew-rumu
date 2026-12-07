@@ -1,24 +1,24 @@
 class RumuNightly < Formula
   desc "Small, calm AI agent with a good memory (nightly build)"
   homepage "https://github.com/sjfhsjfh/rumu"
-  version "0.1.0-nightly.202612070316"
+  version "0.1.0-nightly.202612070321"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
       url "https://github.com/sjfhsjfh/rumu/releases/download/nightly/rumu-aarch64-apple-darwin.tar.gz"
-      sha256 "dc0735d3b3286e2df6b945eee542ccd194f6f7191c73f6973830a5cd29c69148"
+      sha256 "629f68c6bfc3fbbb6f726e87b5a14d921e934871396bb8f754365c1a3789bac9"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/sjfhsjfh/rumu/releases/download/nightly/rumu-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "cce555ca7a47ba7b5e918815facade327724eb0bdfa003c2eacd4b04d05a8006"
+      sha256 "7acba9710d9a161bd1cb5b093256dbb8b37efd6d35c0cb84a3e35acb0e2724d0"
     end
     on_arm do
       url "https://github.com/sjfhsjfh/rumu/releases/download/nightly/rumu-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "97316324814e665b5269e9f859bebc01214a98022a669f8a2dc2ffa4c6b9a400"
+      sha256 "25d8c9115bf1d2d698d85a759ae65846dee9128af017a7e43dbfbcedcbe3f249"
     end
   end
 
@@ -31,7 +31,13 @@ class RumuNightly < Formula
     keep_alive true
     working_dir Dir.home
     process_type :interactive
-    environment_variables PATH: std_service_path_env
+    # TODO: Remove RUMU_HOME override once Mivik/rumu#15 is merged.
+    if OS.mac?
+      environment_variables PATH: std_service_path_env,
+                            RUMU_HOME: "#{Dir.home}/Library/Application Support/rumu"
+    else
+      environment_variables PATH: std_service_path_env
+    end
     log_path var/"log/rumu.log"
     error_log_path var/"log/rumu.log"
   end
